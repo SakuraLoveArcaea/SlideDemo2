@@ -1,0 +1,32 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Claude Code local (personal) settings — not shared config
+.claude/settings.local.json
+
+# Unity 移植參考資料（第三方原始碼，僅供本機開發時查閱，不是這個 app 的一部分，也不適合放公開 repo）
+_reference/
+# skin pack 原始素材（開發時用來裁切/處理，實際會用到的檔案已個別複製進 src/assets/）
+src/assets/web-mai-chart-x/

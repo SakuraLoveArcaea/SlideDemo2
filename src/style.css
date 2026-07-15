@@ -1,0 +1,77 @@
+:root{
+  --ink:#06080F; --panel:#0F1420; --panel-2:#0A0E17; --line:#1E2838;
+  --text:#E6EBF2; --muted:#6F7E93; --accent:#5CC8FF; --hot:#FF5B8A;
+  --gold:#FFCB47; --green:#4FE0A0;
+  --display:'Chakra Petch','Noto Sans TC',system-ui,sans-serif;
+  --body:'Noto Sans TC',system-ui,sans-serif;
+  --mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+/* iOS/觸屏瀏覽器：長按預設會跳文字選取/複製選單，這個 app 全程都是手勢操作，
+   整站關掉選取跟 callout，只留 note 輸入框可以選字（見下面 input[type=text] 那條規則）。*/
+body{background:var(--ink);color:var(--text);font-family:var(--body);min-height:100vh;padding:20px;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+header{max-width:1180px;margin:0 auto 16px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+h1{font-family:var(--display);font-weight:700;font-size:19px;letter-spacing:.05em}
+header .sub{color:var(--muted);font-size:12px}
+main{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:18px;align-items:start}
+@media (max-width:900px){main{grid-template-columns:1fr}body{padding:14px}}
+
+.stage{position:relative;aspect-ratio:1/1;width:100%;background:#05070C;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+canvas{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+
+/* 分支/段落、感應區、階段、判定結果——原本蓋在感應區畫面上的文字，現在都在右邊的 StatusPanel。 */
+.status-line{font-family:var(--mono);font-size:12px;color:var(--muted);line-height:1.6}
+.status-line b{color:var(--accent);font-weight:500}
+.verdict-box{font-family:var(--display);font-weight:700;font-size:22px;letter-spacing:.06em;text-align:center;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);opacity:0;transition:opacity .15s}
+.verdict-box.show{opacity:1}
+
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.panel+.panel{margin-top:12px}
+label{display:block;font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;font-family:var(--display);font-weight:500}
+input[type=text]{width:100%;background:var(--panel-2);border:1px solid var(--line);border-radius:8px;color:var(--text);font-family:var(--mono);font-size:15px;padding:10px 11px;-webkit-touch-callout:default;-webkit-user-select:text;user-select:text}
+input[type=text]:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+input[type=text].bad{border-color:var(--hot)}
+.err{color:var(--hot);font-size:11px;margin-top:6px;line-height:1.4}
+
+.note-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.note-row+.note-row{margin-top:8px}
+.note-row input[type=text]{flex:1}
+.note-row .err{flex-basis:100%;margin-top:4px}
+.note-remove{flex:none;padding:4px 10px;font-size:13px;line-height:1;color:var(--muted)}
+.note-remove:hover{border-color:var(--hot);color:var(--hot)}
+.note-add{width:100%;margin-top:8px;text-align:center}
+
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.chip{background:var(--panel-2);border:1px solid var(--line);color:var(--muted);font-family:var(--mono);font-size:11px;padding:4px 8px;border-radius:6px;cursor:pointer}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:12px}
+button{font-family:var(--display);font-weight:700;font-size:12px;letter-spacing:.06em;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--panel-2);color:var(--text);cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:#04121C}
+button:hover{filter:brightness(1.12)}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button:disabled{opacity:.4;cursor:not-allowed;filter:none}
+
+.row{display:flex;align-items:center;gap:9px;margin-top:11px;font-size:12px;color:var(--muted)}
+.row input[type=range]{flex:1;accent-color:var(--accent)}
+.row .v{font-family:var(--mono);font-size:11px;color:var(--text);min-width:62px;text-align:right}
+.seg{display:flex;margin-top:10px;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{flex:1;border:0;border-radius:0;background:var(--panel-2);color:var(--muted);font-size:11px;padding:8px}
+.seg button.on{background:var(--accent);color:#04121C}
+.toggle{display:flex;align-items:center;gap:7px;margin-top:10px;font-size:12px;color:var(--muted);cursor:pointer}
+
+.grp{border-top:1px solid var(--line);padding-top:8px;margin-top:8px}
+.grp:first-child{border-top:0;padding-top:0;margin-top:0}
+.grp h4{font-family:var(--mono);font-size:11px;font-weight:500;color:var(--text);margin-bottom:5px}
+.grp h4 em{font-style:normal;color:var(--muted)}
+.sub{margin:3px 0 5px}
+.sub .tag{font-family:var(--mono);font-size:10px;color:var(--muted);margin-right:5px}
+.qa{display:inline-block;font-family:var(--mono);font-size:10px;padding:1px 5px;border-radius:4px;margin:0 3px 3px 0;border:1px solid var(--line);color:var(--muted)}
+.qa.done{background:#12301F;border-color:#1F5A3A;color:var(--green)}
+.qa.cur{background:#1B2C3D;border-color:var(--accent);color:var(--accent)}
+.qa.on{background:#3A2A12;border-color:var(--gold);color:var(--gold)}
+.log{font-family:var(--mono);font-size:11px;color:var(--muted);line-height:1.75;max-height:120px;overflow:auto}
+.log div:first-child{color:var(--text)}
+.legend{font-size:11px;color:var(--muted);line-height:1.85}
+.legend code{font-family:var(--mono);color:var(--accent);background:var(--panel-2);padding:1px 4px;border-radius:3px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
